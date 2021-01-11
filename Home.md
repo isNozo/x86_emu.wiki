@@ -12,6 +12,8 @@ https://doc.rust-jp.rs/book-ja/ch12-00-an-io-project.html
 ここで早速Rustの洗礼を受ける。
 次のプログラムがコンパイルエラーとなった。
 
+このプログラムは`env::args().collect()`でコマンドライン引数を`Vec`の値として取得して、その1番目の要素を表示しようとしたもの。
+
 ```rust
 use std::env;
 
@@ -26,7 +28,7 @@ fn main() {
 エラーメッセージは下記の通り。
 
 ```
-$ cargo run
+$ cargo run hoge
    Compiling x86_emu v0.1.0 (/workspaces/rust_prj/x86_emu)
 error[E0507]: cannot move out of index of `Vec<String>`
  --> src/main.rs:5:20
