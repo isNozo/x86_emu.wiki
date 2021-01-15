@@ -42,6 +42,54 @@ https://doc.rust-lang.org/std/fs/struct.File.html
 
 > Files are automatically closed when they go out of scope. Errors detected on closing are ignored by the implementation of Drop. Use the method sync_all if these errors must be manually handled.
 
+それから完全な脱線だけど、githubのActionsというCI/CD?のような機能が気になっていたのでこれを機に使ってみる。
+githubのWebUIからなにも考えずに下記の初期テンプレートのymlファイルでボタンをポチポチと押すだけでビルドが走った。（テストは書いていないので意味なし）
+
+```yml
+name: Rust
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+    - name: Build
+      run: cargo build --verbose
+    - name: Run tests
+      run: cargo test --verbose
+```
+
+githubのCI/CDといえば有名なリポジトリのREADMEにある例の緑色のバッジ。
+あるとカッコいいので特に意味もなく付けてみる。
+
+Actionsのページからworkflowを選択して`Create status badge`からバッジのMarkdownが生成される。
+
+![キャプチャ](https://user-images.githubusercontent.com/33536862/104727941-850fda00-5779-11eb-951a-ec076c543998.PNG)
+
+生成されたMarkdown。
+
+```
+![Rust](https://github.com/isNozo/x86_emu/workflows/Rust/badge.svg)
+```
+
+これをREADME.mdに適当に張り付ける。
+
+![キャプチャ](https://user-images.githubusercontent.com/33536862/104728788-c81e7d00-577a-11eb-92ce-838b614ca5f9.PNG)
+
+**とてもカッコいい。**
+これがあるだけで、まるでちゃんとメンテされたリポジトリに見える。
+
 ## 2021/01/13
 先日の話の続き。
 
