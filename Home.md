@@ -1,4 +1,47 @@
 # 作業記録
+## 2021/01/15
+ファイルの読み込みを実装する。
+標準ライブラリの`std::io::Read`のドキュメント例題を参考にする。
+
+https://doc.rust-lang.org/std/io/trait.Read.html#method.read_to_end
+
+特に問題なさそう。
+
+```rust
+    // open file
+    let mut file = File::open(filename)
+        .expect("file not found");
+
+    // read file as byte
+    let mut memory: Vec<u8> = Vec::new();
+    file.read_to_end(&mut memory)
+        .expect("something went wrong reading the file");
+
+    println!("Contents:\n {:02x?}", &memory);
+```
+
+適当なテキストファイルのバイナリを取得することができている。
+
+```
+$ hexdump README.md | head -n 3
+0000000 2023 3878 5f36 6d65 0a75 80e3 e58c 8586
+0000010 94e7 e5b0 ac85 a4e5 e3aa 8180 b8e4 e58a
+0000020 9db7 a4e5 e4a7 8bbb bcef e88c aa87 bde4
+$ cargo run README.md
+    Finished dev [unoptimized + debuginfo] target(s) in 0.00s
+     Running `target/debug/x86_emu README.md`
+Contents:
+ [23, 20, 78, 38, 36, 5f, 65, 6d, 75, 0a, e3, 80, 8c, e5, 86, 85, e7, 94, b0, e5, 85, ac, e5, a4,
+...
+```
+
+ちなみに`File::open`したファイルは、スコープを抜けると解放してくれるらしい。
+メモリ資源の管理を言語仕様で保証してくれているのがRustらしい部分なのかな？
+
+https://doc.rust-lang.org/std/fs/struct.File.html
+
+> Files are automatically closed when they go out of scope. Errors detected on closing are ignored by the implementation of Drop. Use the method sync_all if these errors must be manually handled.
+
 ## 2021/01/13
 先日の話の続き。
 
